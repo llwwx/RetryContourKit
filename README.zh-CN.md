@@ -1,14 +1,148 @@
-# RetryContourKit · 重试预算审计器
+<div align="center">
 
-![真实合成样例结果](assets/demo.svg)
+<img src="assets/banner.zh-CN.svg" alt="RetryContourKit · 最坏重试时间、超时预算与非幂等重试风险" width="100%">
 
-Python 3.11+，纯标准库，无需 GPU 或 API 密钥。本地运行：
+**最坏重试时间、超时预算与非幂等重试风险**
+
+<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
+
+[English](README.md) · **简体中文** · [持续集成](https://github.com/llwwx/RetryContourKit/actions/workflows/ci.yml)
+
+[快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
+
+</div>
+
+## 为什么用 RetryContourKit
+
+- 请求超过截止时间。
+- 退避增长过快。
+- 重复写入可能造成重复处理。
+
+<img src="assets/concept.zh-CN.svg" alt="通过与复核样例的字段对照 · flags" width="100%">
+
+## 快速开始
+
+在仓库根目录使用 **Python 3.11 或更高版本** 即可运行，只需标准库。
 
 ```bash
+python retrycontourkit.py examples/clean.json
 python -m pip install .
-retrycontourkit examples/clean.json
-retrycontourkit examples/flagged.json --json
+retrycontourkit examples/clean.json --json
 ```
 
-输出 JSON 中的 summary 是摘要、details 是具体结果；退出码 0 为通过、1 为发现问题、2 为输入有误。示例和实际结果均在 examples/。
-输入字段和方法边界见 [英文完整 README](README.md)。测试命令：`python -m unittest discover -s tests -v`。
+下一条命令预期返回退出码 1。查看报告即可定位触发复核的原因。
+
+```bash
+retrycontourkit examples/flagged.json
+```
+
+<img src="assets/demo.zh-CN.svg" alt="RetryContourKit 两组示例的终端输出及退出码 0 和 1" width="100%">
+
+## 工作原理
+
+给出 attempts、单次超时、初始延迟、倍率、上限和抖动比例。按每次都超时且退避取上界计算总时长，结合 deadline_seconds 和 idempotent 检查风险。
+
+## 集成示例
+
+### 只改一处，验证判定边界
+
+在内存中修改通过检查的样例，观察判定如何改变。原文件保持不变。
+
+```python
+import json
+from pathlib import Path
+from retrycontourkit import analyze
+
+path = Path("examples/clean.json")
+payload = json.loads(path.read_text(encoding="utf-8"))
+assert analyze(payload, path.parent)["ok"]
+payload["deadline_seconds"] = 5
+report = analyze(payload, path.parent)
+assert not report["ok"]
+print(report["summary"])
+```
+
+预期摘要
+
+```json
+{
+  "attempts": 3,
+  "worst_case_seconds": 9.600000000000001,
+  "deadline_seconds": 5.0,
+  "flags": 1
+}
+```
+
+### 持续集成检查
+
+安装后可在流水线中运行通过样例并保存 JSON 报告。将输入路径换成自己的文件即可执行相同检查。
+
+```bash
+retrycontourkit examples/clean.json --json > report.json
+```
+
+## 输入与输出
+
+输入为 UTF-8 JSON 对象。各字段的约束见上方工作原理。
+
+下表列出 [clean.json](examples/clean.json) 和 [flagged.json](examples/flagged.json) 的字段。括号内为集合大小，横线表示该样例未提供此字段。
+
+| 输入字段 | clean | flagged |
+| --- | --- | --- |
+| `attempts` | `3` | `3` |
+| `timeout_seconds` | `2` | `2` |
+| `initial_delay` | `1` | `1` |
+| `multiplier` | `2` | `2` |
+| `max_delay` | `3` | `3` |
+| `jitter_fraction` | `0.2` | `0.2` |
+| `deadline_seconds` | `12` | `5` |
+| `idempotent` | `true` | `false` |
+
+报告包含版本 `schema_version`、布尔判定 `ok`、摘要 `summary` 和明细 `details`。以下为两份样例的实测摘要。
+
+| 摘要字段 | clean | flagged |
+| --- | --- | --- |
+| `attempts` | `3` | `3` |
+| `worst_case_seconds` | `9.600000000000001` | `9.600000000000001` |
+| `deadline_seconds` | `12.0` | `5.0` |
+| `flags` | `0` | `2` |
+
+[clean.report.json](examples/clean.report.json) · [flagged.report.json](examples/flagged.report.json)
+
+## 命令行参考
+
+```text
+retrycontourkit [-h] [--version] [--json] input
+```
+
+使用 `--json` 输出结构化报告，`--version` 查看版本，`-h` 显示帮助。
+
+| 退出码 | 含义 |
+| ---: | --- |
+| 0 | 输入通过了所配置的检查。 |
+| 1 | 输入有效，检查结果需要复核。请查看 `details`。 |
+| 2 | 命令或输入有误。请查看标准错误流后再试。 |
+
+## 适用范围与限制
+
+声明范围之外的排队开销需另计。
+
+## 开发验证
+
+仓库的[工作流](.github/workflows/ci.yml)覆盖 Linux、Windows、macOS 和 Python 3.11、3.12。可在干净的环境中从仓库根目录用 Bash 复核。
+
+```bash
+python -m pip install build "ruff==0.17.8"
+ruff check .
+ruff format --check .
+python -m build
+python -m pip install dist/*.whl
+python -m unittest discover -s tests -v
+python tools/check_release.py
+```
+
+[测试](tests/) · [贡献指南](CONTRIBUTING.md) · [更新记录](CHANGELOG.md)
+
+## 许可证
+
+[Zero-Clause BSD (0BSD)](LICENSE)
