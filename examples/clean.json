@@ -1,0 +1,10 @@
+{
+  "attempts": 3,
+  "timeout_seconds": 2,
+  "initial_delay": 1,
+  "multiplier": 2,
+  "max_delay": 3,
+  "jitter_fraction": 0.2,
+  "deadline_seconds": 12,
+  "idempotent": true
+}

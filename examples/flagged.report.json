@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "attempts": 3,
+    "worst_case_seconds": 9.600000000000001,
+    "deadline_seconds": 5.0,
+    "flags": 2
+  },
+  "details": {
+    "timeline": [
+      {
+        "attempt": 1,
+        "wait_upper_seconds": 0,
+        "finish_upper_seconds": 2.0
+      },
+      {
+        "attempt": 2,
+        "wait_upper_seconds": 1.2,
+        "finish_upper_seconds": 5.2
+      },
+      {
+        "attempt": 3,
+        "wait_upper_seconds": 2.4,
+        "finish_upper_seconds": 9.600000000000001
+      }
+    ],
+    "flags": [
+      "deadline_exceeded",
+      "non_idempotent_retry"
+    ]
+  }
+}
