@@ -69,7 +69,7 @@ retrycontourkit examples/flagged.json
 
 ## 工作原理
 
-给出 attempts、单次超时、初始延迟、倍率、上限和抖动比例。按每次都超时且退避取上界计算总时长，结合 deadline_seconds 和 idempotent 检查风险。
+按每次尝试都超时、每段退避都取最大抖动计算最晚完成时间。逐次检查是否跨过总期限。即使时间足够，只要非幂等操作会被重试，也会单独标记。
 
 ## 集成示例
 
@@ -112,7 +112,7 @@ retrycontourkit examples/clean.json --json > report.json
 
 ## 输入与输出
 
-输入为 UTF-8 JSON 对象。各字段的约束见上方工作原理。
+`attempts` 是 1 到 100 的整数。`timeout_seconds` 和 `deadline_seconds` 必须为正，`initial_delay` 和 `max_delay` 非负。`multiplier` 至少为 1，`jitter_fraction` 在 [0, 1] 内，`idempotent` 为布尔值。
 
 下表列出 [clean.json](examples/clean.json) 和 [flagged.json](examples/flagged.json) 的字段。括号内为集合大小，横线表示该样例未提供此字段。
 
@@ -154,7 +154,7 @@ retrycontourkit [-h] [--version] [--json] input
 
 ## 适用范围与限制
 
-声明范围之外的排队开销需另计。
+按尝试和等待都达到声明上限计算。单次超时范围之外的排队和网络开销需另计。
 
 ## 开发验证
 
