@@ -1,26 +1,29 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" alt="RetryContourKit · 最坏重试时间、超时预算与非幂等重试风险" width="100%">
-
-**试算服务端要求的等待时间会让第几次重试超出期限。**
-
-<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
+<img src="assets/banner.zh-CN.svg" alt="RetryContourKit · 第三次请求何时结束？" width="100%">
 
 [English](README.md) · **简体中文** · [持续集成](https://github.com/llwwx/RetryContourKit/actions/workflows/ci.yml)
 
-[快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
-
 </div>
 
-**一分钟试跑** · Python 3.11+ · 在仓库根目录运行 · 只需标准库
+**综合超时、抖动和服务端 Retry-After 等待时间核算重试预算，定位首次可能超期的尝试。**
+
+[快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
+
+## 一分钟试跑
 
 服务端要求等待 5 秒，超过本地 1.2 秒的退避上界。三次请求各耗时 2 秒，最迟完成时间由 9.6 秒延至 13.4 秒，超过 12 秒期限。
+
+在仓库根目录用 Python 3.11 或更高版本运行
 
 ```bash
 python retrycontourkit.py examples/retry-after.json --json
 ```
 
 [输入](examples/retry-after.json) → [完整报告](examples/retry-after.report.json)，`REVIEW`，退出码 `1`。
+
+<details>
+<summary>查看 JSON 示例</summary>
 
 报告中的 `summary`
 
@@ -35,6 +38,12 @@ python retrycontourkit.py examples/retry-after.json --json
 }
 ```
 
+</details>
+
+<img src="assets/concept.zh-CN.svg" alt="第二次尝试前，服务端要求等 5 秒，覆盖本地的 1.2 秒。最后一次最晚在 13.4 秒结束。" width="100%">
+
+> 按服务端等待和本地退避中较大的值预留时间。12 秒截止时，只有前两次能保证按时结束。
+
 ## 如何合并两种等待策略
 
 `retry_after_seconds` 必须恰好有 `attempts − 1` 项，按顺序对应相邻尝试间的等待。非负数表示服务端要求的最短秒数，`null` 表示没有附加要求。实际计算取服务端下限与 `min(max_delay, local_delay) × (1 + jitter_fraction)` 的较大值。本地退避独立递增。
@@ -47,7 +56,9 @@ python retrycontourkit.py examples/retry-after.json --json
 - 退避增长过快。
 - 重复写入可能造成重复处理。
 
-<img src="assets/concept.zh-CN.svg" alt="通过与复核样例的字段对照 · flags" width="100%">
+## 工作原理
+
+按每次尝试都超时、每段退避都取最大抖动计算最晚完成时间。逐次检查是否跨过总期限。即使时间足够，只要非幂等操作会被重试，也会单独标记。
 
 ## 快速开始
 
@@ -65,11 +76,7 @@ retrycontourkit examples/clean.json --json
 retrycontourkit examples/flagged.json
 ```
 
-<img src="assets/demo.zh-CN.svg" alt="RetryContourKit 两组示例的终端输出及退出码 0 和 1" width="100%">
-
-## 工作原理
-
-按每次尝试都超时、每段退避都取最大抖动计算最晚完成时间。逐次检查是否跨过总期限。即使时间足够，只要非幂等操作会被重试，也会单独标记。
+<img src="assets/demo.zh-CN.svg" alt="RetryContourKit 终端实录，clean.json 退出码 0，flagged.json 退出码 1" width="100%">
 
 ## 集成示例
 
@@ -157,6 +164,8 @@ retrycontourkit [-h] [--version] [--json] input
 按尝试和等待都达到声明上限计算。单次超时范围之外的排队和网络开销需另计。
 
 ## 开发验证
+
+<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，仅用标准库，版本 0.1.0，0BSD" width="490">
 
 仓库的[工作流](.github/workflows/ci.yml)覆盖 Linux、Windows、macOS 和 Python 3.11、3.12。可在干净的环境中从仓库根目录用 Bash 复核。
 

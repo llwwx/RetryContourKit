@@ -1,28 +1,70 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" xml:lang="en">
-<title>RetryContourKit · Bound retry latency before a request leaves your service.</title>
-<rect x="0" y="0" width="960" height="280" fill="#0a1426" rx="20" stroke="none"/>
-<defs><pattern id="mesh" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#304565"/></pattern></defs>
-<rect x="528" y="0" width="432" height="280" fill="url(#mesh)" rx="16" stroke="none"/>
-<rect x="38" y="45" width="6" height="6" fill="#ff9cae" rx="2" stroke="none"/>
-<rect x="47" y="39" width="6" height="12" fill="#ff9cae" rx="2" stroke="none"/>
-<rect x="56" y="33" width="6" height="18" fill="#ff9cae" rx="2" stroke="none"/>
-<text x="80" y="50" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="15" font-weight="650" fill="#ff9cae" text-anchor="start">RETRY</text>
-<text x="36" y="116" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="49" font-weight="700" fill="#eff6ff" text-anchor="start">RetryContourKit</text>
-<text x="40" y="157" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="18" font-weight="400" fill="#b7c8df" text-anchor="start">Bound retry latency before a request leaves</text>
-<text x="40" y="182" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="18" font-weight="400" fill="#b7c8df" text-anchor="start">your service.</text>
-<rect x="40" y="220" width="136" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="108.0" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">Python 3.11+</text>
-<rect x="188" y="220" width="109" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="242.5" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">Local CLI</text>
-<rect x="309" y="220" width="65" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="341.5" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">JSON</text>
-<rect x="580" y="31" width="346" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="606" cy="60" r="5" fill="#ff9cae"/>
-<text x="622" y="65" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#b7c8df" text-anchor="start">Example comparison</text>
-<rect x="600" y="82" width="305" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="602" y="115" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="19" font-weight="600" fill="#eff6ff" text-anchor="start">flags</text>
-<text x="603" y="163" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#6de6c4" text-anchor="start">Pass</text>
-<text x="903" y="163" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="22" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
-<text x="603" y="213" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#ffbd7d" text-anchor="start">Review</text>
-<text x="903" y="213" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="22" font-weight="650" fill="#eff6ff" text-anchor="end">2</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="350" viewBox="0 0 1200 350" role="img" aria-labelledby="title desc">
+<title id="title">RetryContourKit</title>
+<desc id="desc">When does the third attempt finish?</desc>
+<rect x="0.00" y="0.00" width="1200.00" height="350.00" rx="0" fill="#fbf3df" stroke="none" stroke-width="1" />
+<circle cx="969.00" cy="176.00" r="146.00" fill="#f4d59b" stroke="none" stroke-width="1" />
+<path d="M1120.00 176.00 L1135.00 176.00" fill="none" stroke="#b9291b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1126.57 203.78 L1132.48 204.83" fill="none" stroke="#b9291b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1119.35 230.72 L1124.99 232.78" fill="none" stroke="#b9291b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1099.77 251.50 L1112.76 259.00" fill="none" stroke="#b9291b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1091.57 278.85 L1096.16 282.70" fill="none" stroke="#988c88" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1071.85 298.57 L1075.70 303.16" fill="none" stroke="#988c88" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1044.50 306.77 L1052.00 319.76" fill="none" stroke="#988c88" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1023.72 326.35 L1025.78 331.99" fill="none" stroke="#988c88" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M996.78 333.57 L997.83 339.48" fill="none" stroke="#988c88" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M969.00 327.00 L969.00 342.00" fill="none" stroke="#988c88" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M941.22 333.57 L940.17 339.48" fill="none" stroke="#988c88" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M914.28 326.35 L912.22 331.99" fill="none" stroke="#988c88" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M893.50 306.77 L886.00 319.76" fill="none" stroke="#988c88" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M866.15 298.57 L862.30 303.16" fill="none" stroke="#988c88" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M846.43 278.85 L841.84 282.70" fill="none" stroke="#988c88" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M838.23 251.50 L825.24 259.00" fill="none" stroke="#988c88" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M818.65 230.72 L813.01 232.78" fill="none" stroke="#988c88" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M811.43 203.78 L805.52 204.83" fill="none" stroke="#988c88" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M818.00 176.00 L803.00 176.00" fill="none" stroke="#988c88" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M811.43 148.22 L805.52 147.17" fill="none" stroke="#988c88" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M818.65 121.28 L813.01 119.22" fill="none" stroke="#988c88" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M838.23 100.50 L825.24 93.00" fill="none" stroke="#988c88" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M846.43 73.15 L841.84 69.30" fill="none" stroke="#988c88" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M866.15 53.43 L862.30 48.84" fill="none" stroke="#988c88" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M893.50 45.23 L886.00 32.24" fill="none" stroke="#988c88" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M914.28 25.65 L912.22 20.01" fill="none" stroke="#988c88" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M941.22 18.43 L940.17 12.52" fill="none" stroke="#988c88" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M969.00 25.00 L969.00 10.00" fill="none" stroke="#988c88" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M996.78 18.43 L997.83 12.52" fill="none" stroke="#988c88" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1023.72 25.65 L1025.78 20.01" fill="none" stroke="#988c88" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1044.50 45.23 L1052.00 32.24" fill="none" stroke="#988c88" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1071.85 53.43 L1075.70 48.84" fill="none" stroke="#988c88" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1091.57 73.15 L1096.16 69.30" fill="none" stroke="#988c88" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1099.77 100.50 L1112.76 93.00" fill="none" stroke="#988c88" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1119.35 121.28 L1124.99 119.22" fill="none" stroke="#988c88" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1126.57 148.22 L1132.48 147.17" fill="none" stroke="#988c88" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1120.00 176.00 L1135.00 176.00" fill="none" stroke="#988c88" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(969 174) rotate(12) scale(1)">
+<g transform="translate(0 0) rotate(0) scale(1)">
+<path d="M-76 -106 H76 Q75 -53 0 0 Q-75 -53 -76 -106Z" fill="#fdfaf2" stroke="#342432" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="-90.00" y="-117.00" width="180.00" height="16.00" rx="8" fill="#342432" stroke="none" stroke-width="1" />
+</g>
+<g transform="translate(0 0) rotate(180) scale(1)">
+<path d="M-76 -106 H76 Q75 -53 0 0 Q-75 -53 -76 -106Z" fill="#fdfaf2" stroke="#342432" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="-90.00" y="-117.00" width="180.00" height="16.00" rx="8" fill="#342432" stroke="none" stroke-width="1" />
+</g>
+<path d="M-51 -64 H51 Q40 -39 0 -5 Q-38 -40 -51 -64Z" fill="#b9291b" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-69 99 Q-11 35 0 36 Q15 35 69 99Z" fill="#825eab" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="0.00" cy="-5.00" r="2.40" fill="#b9291b" stroke="none" stroke-width="1" />
+<circle cx="1.68" cy="3.00" r="2.40" fill="#b9291b" stroke="none" stroke-width="1" />
+<circle cx="1.82" cy="11.00" r="2.40" fill="#b9291b" stroke="none" stroke-width="1" />
+<circle cx="0.28" cy="19.00" r="2.40" fill="#b9291b" stroke="none" stroke-width="1" />
+<circle cx="-1.51" cy="27.00" r="2.40" fill="#b9291b" stroke="none" stroke-width="1" />
+<circle cx="-1.92" cy="35.00" r="2.40" fill="#b9291b" stroke="none" stroke-width="1" />
+</g>
+<text x="48.0" y="58.0" fill="#b9291b" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="17.00" font-weight="680" text-anchor="start" letter-spacing="2" xml:space="preserve" >RELIABILITY   /   RETRIES</text>
+<text x="45.0" y="166.0" fill="#342432" font-family="Georgia, 'Times New Roman', 'Songti SC', SimSun, 'Noto Serif CJK SC', serif" font-size="84.00" font-weight="700" text-anchor="start" letter-spacing="-2" xml:space="preserve" >RetryContourKit</text>
+<text x="45.0" y="225.0" fill="#342432" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="35.00" font-weight="520" text-anchor="start" letter-spacing="-0.6" xml:space="preserve" >When does the third attempt finish?</text>
+<path d="M53.00 288.00 L445.00 288.00" fill="none" stroke="#825eab" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M445.00 288.00 L548.00 288.00" fill="none" stroke="#b9291b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="53.00" cy="288.00" r="7.00" fill="#825eab" stroke="none" stroke-width="1" />
+<circle cx="445.00" cy="288.00" r="7.00" fill="#825eab" stroke="none" stroke-width="1" />
+<circle cx="548.00" cy="288.00" r="7.00" fill="#b9291b" stroke="none" stroke-width="1" />
+<text x="570.0" y="294.0" fill="#b9291b" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="22.00" font-weight="680" text-anchor="start" letter-spacing="0" xml:space="preserve" >13.4 s</text>
 </svg>

@@ -1,39 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="344" viewBox="0 0 960 344" role="img" xml:lang="en">
-<title>RetryContourKit · A request outlives its deadline.</title>
-<rect x="0" y="0" width="960" height="344" fill="#0a1426" rx="18" stroke="none"/>
-<text x="32" y="43" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="23" font-weight="650" fill="#eff6ff" text-anchor="start">A request outlives its deadline.</text>
-<text x="33" y="76" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="400" fill="#b7c8df" text-anchor="start">Compare the same report fields across the two example files.</text>
-<rect x="30" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="54" cy="128" r="5" fill="#6de6c4"/>
-<text x="72" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#6de6c4" text-anchor="start">PASS</text>
-<text x="448" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">clean.json</text>
-<rect x="49" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="51" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">flags</text>
-<text x="449" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
-<rect x="52" y="191" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<text x="51" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">deadline_seconds</text>
-<text x="449" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">12.0</text>
-<rect x="52" y="240" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="52" y="240" width="396.0" height="4" fill="#6de6c4" rx="2" stroke="none"/>
-<text x="51" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">attempts</text>
-<text x="449" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">3</text>
-<rect x="52" y="289" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="52" y="289" width="396.0" height="4" fill="#6de6c4" rx="2" stroke="none"/>
-<rect x="491" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="515" cy="128" r="5" fill="#ffbd7d"/>
-<text x="533" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#ffbd7d" text-anchor="start">REVIEW</text>
-<text x="909" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">flagged.json</text>
-<rect x="510" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="512" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">flags</text>
-<text x="910" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">2</text>
-<rect x="513" y="191" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="191" width="396.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
-<text x="512" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">deadline_seconds</text>
-<text x="910" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">5.0</text>
-<rect x="513" y="240" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="240" width="165.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
-<text x="512" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">attempts</text>
-<text x="910" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">3</text>
-<rect x="513" y="289" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="289" width="396.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="438" viewBox="0 0 1200 438" role="img" aria-labelledby="title desc">
+<title id="title">When does the third attempt finish?</title>
+<desc id="desc">The server requests 5 seconds before attempt 2. It overrides a 1.2-second local wait, pushing the last finish to 13.4 seconds.</desc>
+<rect x="0.00" y="0.00" width="1200.00" height="438.00" rx="0" fill="#fbf3df" stroke="none" stroke-width="1" />
+<text x="44.0" y="56.0" fill="#342432" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="33.00" font-weight="680" text-anchor="start" letter-spacing="-0.7" xml:space="preserve" >The last attempt crosses the deadline</text>
+<text x="1156.0" y="54.0" fill="#64565c" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="16.00" font-weight="600" text-anchor="end" letter-spacing="1.7" xml:space="preserve" >retry-after.json</text>
+<path d="M44.00 83.00 L1156.00 83.00" fill="none" stroke="#d1c8bb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M61.00 152.00 L61.00 264.00" fill="none" stroke="#d1c8bb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="61.0" y="291.0" fill="#64565c" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="18.00" font-weight="640" text-anchor="middle" letter-spacing="0" xml:space="preserve" >0 s</text>
+<path d="M213.00 152.00 L213.00 264.00" fill="none" stroke="#d1c8bb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="213.0" y="291.0" fill="#64565c" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="18.00" font-weight="640" text-anchor="middle" letter-spacing="0" xml:space="preserve" >2 s</text>
+<path d="M365.00 152.00 L365.00 264.00" fill="none" stroke="#d1c8bb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="365.0" y="291.0" fill="#64565c" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="18.00" font-weight="640" text-anchor="middle" letter-spacing="0" xml:space="preserve" >4 s</text>
+<path d="M517.00 152.00 L517.00 264.00" fill="none" stroke="#d1c8bb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="517.0" y="291.0" fill="#64565c" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="18.00" font-weight="640" text-anchor="middle" letter-spacing="0" xml:space="preserve" >6 s</text>
+<path d="M669.00 152.00 L669.00 264.00" fill="none" stroke="#d1c8bb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="669.0" y="291.0" fill="#64565c" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="18.00" font-weight="640" text-anchor="middle" letter-spacing="0" xml:space="preserve" >8 s</text>
+<path d="M821.00 152.00 L821.00 264.00" fill="none" stroke="#d1c8bb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="821.0" y="291.0" fill="#64565c" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="18.00" font-weight="640" text-anchor="middle" letter-spacing="0" xml:space="preserve" >10 s</text>
+<path d="M973.00 152.00 L973.00 264.00" fill="none" stroke="#d1c8bb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="973.0" y="291.0" fill="#b9291b" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="18.00" font-weight="640" text-anchor="middle" letter-spacing="0" xml:space="preserve" >12 s</text>
+<path d="M1125.00 152.00 L1125.00 264.00" fill="none" stroke="#d1c8bb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1125.0" y="291.0" fill="#64565c" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="18.00" font-weight="640" text-anchor="middle" letter-spacing="0" xml:space="preserve" >14 s</text>
+<rect x="973.00" y="148.00" width="106.40" height="117.00" rx="3" fill="#f0d3c0" stroke="none" stroke-width="1" />
+<rect x="61.00" y="181.00" width="150.00" height="55.00" rx="4" fill="#825eab" stroke="none" stroke-width="1" />
+<text x="136.0" y="216.3" fill="#ffffff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="23.00" font-weight="670" text-anchor="middle" letter-spacing="0" xml:space="preserve" >#1</text>
+<text x="137.0" y="159.0" fill="#342432" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="19.00" font-weight="660" text-anchor="middle" letter-spacing="0" xml:space="preserve" >2 s</text>
+<rect x="593.00" y="181.00" width="150.00" height="55.00" rx="4" fill="#825eab" stroke="none" stroke-width="1" />
+<text x="668.0" y="216.3" fill="#ffffff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="23.00" font-weight="670" text-anchor="middle" letter-spacing="0" xml:space="preserve" >#2</text>
+<text x="669.0" y="159.0" fill="#342432" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="19.00" font-weight="660" text-anchor="middle" letter-spacing="0" xml:space="preserve" >9 s</text>
+<rect x="213.00" y="181.00" width="378.00" height="55.00" rx="4" fill="#e9a32d" stroke="none" stroke-width="1" />
+<text x="402.0" y="215.6" fill="#342432" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="21.00" font-weight="670" text-anchor="middle" letter-spacing="0" xml:space="preserve" >Retry-After    5 s</text>
+<rect x="927.40" y="181.00" width="150.00" height="55.00" rx="4" fill="#b9291b" stroke="none" stroke-width="1" />
+<text x="1002.4" y="216.3" fill="#ffffff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="23.00" font-weight="670" text-anchor="middle" letter-spacing="0" xml:space="preserve" >#3</text>
+<text x="1039.1" y="159.0" fill="#b9291b" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="19.00" font-weight="660" text-anchor="middle" letter-spacing="0" xml:space="preserve" >13.4 s</text>
+<rect x="745.00" y="181.00" width="180.40" height="55.00" rx="4" fill="#dcccd1" stroke="none" stroke-width="1" />
+<text x="835.2" y="215.6" fill="#342432" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="21.00" font-weight="670" text-anchor="middle" letter-spacing="0" xml:space="preserve" >Wait   2.4 s</text>
+<path d="M973.00 119.00 L973.00 264.00" fill="none" stroke="#b9291b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="959.0" y="126.0" fill="#b9291b" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="19.00" font-weight="680" text-anchor="end" letter-spacing="0" xml:space="preserve" >Deadline</text>
+<text x="58.0" y="339.0" fill="#64565c" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="21.00" font-weight="500" text-anchor="start" letter-spacing="0" xml:space="preserve" >Three 2-second timeouts. Waits use the larger of the server and local delays.</text>
+<rect x="0.00" y="370.00" width="1200.00" height="68.00" rx="0" fill="#342432" stroke="none" stroke-width="1" />
+<text x="44.0" y="413.0" fill="#fbf3df" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="21.00" font-weight="650" text-anchor="start" letter-spacing="0" xml:space="preserve" >Two attempts fit within 12 seconds</text>
+<text x="1154.0" y="413.0" fill="#fbf3df" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="19.00" font-weight="560" text-anchor="end" letter-spacing="0" xml:space="preserve" >overrun  +1.4 s</text>
 </svg>

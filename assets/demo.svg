@@ -1,32 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="364" viewBox="0 0 960 364" role="img" xml:lang="en">
-<title>RetryContourKit CLI output</title>
-<rect x="0" y="0" width="960" height="364" fill="#0a1426" rx="18" stroke="none"/>
-<text x="29" y="40" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="22" font-weight="650" fill="#eff6ff" text-anchor="start">RetryContourKit</text>
-<text x="928" y="39" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">Command line  /  sample runs</text>
-<g xml:space="preserve">
-<rect x="22" y="61" width="451" height="279" fill="#101e32" rx="13" stroke="#304363"/>
-<circle cx="42" cy="85" r="5" fill="#6de6c4"/>
-<text x="57" y="91" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="650" fill="#6de6c4" text-anchor="start">Policy passed</text>
-<text x="449" y="91" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="15" font-weight="500" fill="#b7c8df" text-anchor="end">exit 0</text>
-<rect x="22" y="107" width="451" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="37" y="136" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="550" fill="#ff9cae" text-anchor="start">$ retrycontourkit examples/clean.json</text>
-<text x="37" y="161" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#6de6c4" text-anchor="start">RetryContourKit  |  PASS</text>
-<text x="37" y="185" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#eff6ff" text-anchor="start">  attempts                   3</text>
-<text x="37" y="209" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="14.7" font-weight="500" fill="#eff6ff" text-anchor="start">  worst_case_seconds         9.600000000000001</text>
-<text x="37" y="233" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#eff6ff" text-anchor="start">  deadline_seconds           12.0</text>
-<text x="37" y="257" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#eff6ff" text-anchor="start">  flags                      0</text>
-<text x="37" y="281" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#b7c8df" text-anchor="start">  use --json for diagnostic details</text>
-<rect x="487" y="61" width="451" height="279" fill="#101e32" rx="13" stroke="#304363"/>
-<circle cx="507" cy="85" r="5" fill="#ffbd7d"/>
-<text x="522" y="91" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="650" fill="#ffbd7d" text-anchor="start">Review required</text>
-<text x="914" y="91" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="15" font-weight="500" fill="#b7c8df" text-anchor="end">exit 1</text>
-<rect x="487" y="107" width="451" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="502" y="136" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="550" fill="#ff9cae" text-anchor="start">$ retrycontourkit examples/flagged.json</text>
-<text x="502" y="161" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#ffbd7d" text-anchor="start">RetryContourKit  |  REVIEW</text>
-<text x="502" y="185" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#eff6ff" text-anchor="start">  attempts                   3</text>
-<text x="502" y="209" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="14.7" font-weight="500" fill="#eff6ff" text-anchor="start">  worst_case_seconds         9.600000000000001</text>
-<text x="502" y="233" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#eff6ff" text-anchor="start">  deadline_seconds           5.0</text>
-<text x="502" y="257" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#eff6ff" text-anchor="start">  flags                      2</text>
-<text x="502" y="281" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#b7c8df" text-anchor="start">  use --json for diagnostic details</text>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="370" viewBox="0 0 1200 370" role="img" aria-labelledby="title desc">
+<title id="title">RetryContourKit · CLI examples</title>
+<desc id="desc">clean.json exits 0. flagged.json exits 1.</desc>
+<rect x="0.00" y="0.00" width="1200.00" height="370.00" rx="0" fill="#1c1b27" stroke="none" stroke-width="1" />
+<rect x="0.00" y="0.00" width="1200.00" height="73.00" rx="0" fill="#fbf3df" stroke="none" stroke-width="1" />
+<text x="38.0" y="46.0" fill="#342432" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="26.00" font-weight="680" text-anchor="start" letter-spacing="0" xml:space="preserve" >Two runs, same policy</text>
+<text x="1160.0" y="46.0" fill="#64565c" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="20.00" font-weight="630" text-anchor="end" letter-spacing="0" xml:space="preserve" >RetryContourKit</text>
+<path d="M599.00 94.00 L599.00 344.00" fill="none" stroke="#494953" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="33.0" y="118.0" fill="#bcc0c5" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="18.58" font-weight="480" text-anchor="start" letter-spacing="0" xml:space="preserve" >$ python retrycontourkit.py examples/clean.json</text>
+<text x="33.0" y="158.0" fill="#78ebbd" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="21.00" font-weight="680" text-anchor="start" letter-spacing="0" xml:space="preserve" >RetryContourKit  |  PASS</text>
+<text x="33.0" y="188.0" fill="#f1f7fa" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="21.00" font-weight="480" text-anchor="start" letter-spacing="0" xml:space="preserve" >  attempts                   3</text>
+<text x="33.0" y="218.0" fill="#f1f7fa" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="18.88" font-weight="480" text-anchor="start" letter-spacing="0" xml:space="preserve" >  worst_case_seconds         9.600000000000001</text>
+<text x="33.0" y="248.0" fill="#f1f7fa" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="21.00" font-weight="480" text-anchor="start" letter-spacing="0" xml:space="preserve" >  deadline_seconds           12.0</text>
+<text x="33.0" y="278.0" fill="#f1f7fa" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="21.00" font-weight="480" text-anchor="start" letter-spacing="0" xml:space="preserve" >  flags                      0</text>
+<text x="33.0" y="308.0" fill="#bcc0c5" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="21.00" font-weight="480" text-anchor="start" letter-spacing="0" xml:space="preserve" >  use --json for diagnostic details</text>
+<text x="33.0" y="349.0" fill="#78ebbd" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="17.00" font-weight="650" text-anchor="start" letter-spacing="0" xml:space="preserve" >exit 0</text>
+<text x="632.0" y="118.0" fill="#bcc0c5" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="17.82" font-weight="480" text-anchor="start" letter-spacing="0" xml:space="preserve" >$ python retrycontourkit.py examples/flagged.json</text>
+<text x="632.0" y="158.0" fill="#ffc084" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="21.00" font-weight="680" text-anchor="start" letter-spacing="0" xml:space="preserve" >RetryContourKit  |  REVIEW</text>
+<text x="632.0" y="188.0" fill="#f1f7fa" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="21.00" font-weight="480" text-anchor="start" letter-spacing="0" xml:space="preserve" >  attempts                   3</text>
+<text x="632.0" y="218.0" fill="#f1f7fa" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="18.88" font-weight="480" text-anchor="start" letter-spacing="0" xml:space="preserve" >  worst_case_seconds         9.600000000000001</text>
+<text x="632.0" y="248.0" fill="#f1f7fa" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="21.00" font-weight="480" text-anchor="start" letter-spacing="0" xml:space="preserve" >  deadline_seconds           5.0</text>
+<text x="632.0" y="278.0" fill="#f1f7fa" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="21.00" font-weight="480" text-anchor="start" letter-spacing="0" xml:space="preserve" >  flags                      2</text>
+<text x="632.0" y="308.0" fill="#bcc0c5" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="21.00" font-weight="480" text-anchor="start" letter-spacing="0" xml:space="preserve" >  use --json for diagnostic details</text>
+<text x="632.0" y="349.0" fill="#ffc084" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="17.00" font-weight="650" text-anchor="start" letter-spacing="0" xml:space="preserve" >exit 1</text>
 </svg>

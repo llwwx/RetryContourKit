@@ -1,26 +1,29 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="RetryContourKit · Bound retry latency before a request leaves your service." width="100%">
-
-**Check whether a server-requested wait pushes retries past the deadline.**
-
-<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
+<img src="assets/banner.svg" alt="RetryContourKit · When does the third attempt finish?" width="100%">
 
 **English** · [简体中文](README.zh-CN.md) · [Actions](https://github.com/llwwx/RetryContourKit/actions/workflows/ci.yml)
 
-[Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
-
 </div>
 
-**One-minute check** · Python 3.11+ · Run from the checkout · Standard library only
+**Budget retries against a deadline using timeouts, jitter and server Retry-After delays. See which attempt runs late first.**
+
+[Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
+
+## One-minute demo
 
 A 5-second server delay replaces a local 1.2-second wait. With three 2-second attempts, the worst-case finish moves from 9.6 to 13.4 seconds, beyond the 12-second deadline.
+
+From the checkout with Python 3.11 or later
 
 ```bash
 python retrycontourkit.py examples/retry-after.json --json
 ```
 
 [Input](examples/retry-after.json) → [Full report](examples/retry-after.report.json) · `REVIEW` · exit `1`.
+
+<details>
+<summary>Inspect the JSON example</summary>
 
 Reported `summary`
 
@@ -35,6 +38,12 @@ Reported `summary`
 }
 ```
 
+</details>
+
+<img src="assets/concept.svg" alt="The server requests 5 seconds before attempt 2. It overrides a 1.2-second local wait, pushing the last finish to 13.4 seconds." width="100%">
+
+> Allow for the larger of the server delay and the local backoff. With a 12-second deadline, only the first two attempts are guaranteed to fit.
+
 ## Combining two wait policies
 
 Give `retry_after_seconds` exactly `attempts − 1` entries, one for each gap after the first attempt. A nonnegative number is the server floor in seconds. `null` means there is no extra wait. Compare the floor with `min(max_delay, local_delay) × (1 + jitter_fraction)` and use the larger value. Local backoff keeps advancing independently.
@@ -47,7 +56,9 @@ The example reports `first_overrun: 3`. `attempts_within_deadline` counts only t
 - Backoff grows faster than expected.
 - Repeating a write risks duplicate work.
 
-<img src="assets/concept.svg" alt="Compare clean and flagged examples · flags" width="100%">
+## How it works
+
+Retry configurations can silently exceed end-to-end deadlines. Compute per-attempt latest finish times including capped exponential backoff and declared worst-case jitter; flag unsafe side-effect retries.
 
 ## Quick start
 
@@ -65,11 +76,7 @@ The next command intentionally exits with code 1. Inspect the report to see why 
 retrycontourkit examples/flagged.json
 ```
 
-<img src="assets/demo.svg" alt="RetryContourKit terminal output for both fixtures, exit codes 0 and 1" width="100%">
-
-## How it works
-
-Retry configurations can silently exceed end-to-end deadlines. Compute per-attempt latest finish times including capped exponential backoff and declared worst-case jitter; flag unsafe side-effect retries.
+<img src="assets/demo.svg" alt="RetryContourKit terminal runs, clean.json exits 0 and flagged.json exits 1" width="100%">
 
 ## Integration
 
@@ -157,6 +164,8 @@ Use `--json` for structured output, `--version` for the installed version and `-
 Assumes every attempt times out and every delay hits its largest bound; excludes queue/network work outside the declared timeout.
 
 ## Development
+
+<img src="assets/badges.svg" alt="Python 3.11+, standard library, v0.1.0, 0BSD" width="490">
 
 The [workflow](.github/workflows/ci.yml) checks Python 3.11 and 3.12 on Linux, Windows and macOS. In a fresh environment, run these commands from the repository root in Bash.
 
