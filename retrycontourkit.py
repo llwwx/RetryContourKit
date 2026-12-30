@@ -1,4 +1,4 @@
-"""Local-first project analysis and CLI."""
+"""Bound retry latency before a request leaves your service."""
 
 from __future__ import annotations
 
@@ -43,12 +43,28 @@ def _object(pairs):
     return result
 
 
+def _finite_float(value):
+    parsed = float(value)
+    if not math.isfinite(parsed):
+        raise ValueError(f"number out of range: {value}")
+    return parsed
+
+
 def _constant(value):
     raise ValueError(f"invalid JSON constant: {value}")
 
 
 PROJECT = "RetryContourKit"
 TAGLINE = "Bound retry latency before a request leaves your service."
+
+
+def _retry_after(value, count):
+    if not isinstance(value, list) or len(value) != count - 1:
+        raise ValueError("retry_after_seconds needs one value per retry")
+    floors = [0.0 if item is None else num(item) for item in value]
+    if any(v < 0 for v in floors):
+        raise ValueError("retry_after_seconds must be nonnegative or null")
+    return floors
 
 
 def analyze(data, base_dir):
@@ -69,20 +85,33 @@ def analyze(data, base_dir):
         or not isinstance(idem, bool)
     ):
         raise ValueError("invalid retry parameters")
+    floors = None
+    if "retry_after_seconds" in data:
+        floors = _retry_after(data["retry_after_seconds"], count)
     t = 0
     timeline = []
     for i in range(count):
-        wait = 0 if i == 0 else min(cap, delay) * (1 + j)
+        local = 0 if i == 0 else min(cap, delay) * (1 + j)
+        floor = floors[i - 1] if floors and i else 0
+        wait = max(local, floor)
         if i:
             delay = min(cap, delay * m)
         t += wait + timeout
+        if not math.isfinite(t):
+            raise ValueError("retry timeline exceeds numeric range")
         timeline.append({"attempt": i + 1, "wait_upper_seconds": wait, "finish_upper_seconds": t})
+        if floors is not None:
+            timeline[-1].update(
+                backoff_upper_seconds=local,
+                retry_after_seconds=floor,
+                within_deadline=t <= deadline + 1e-12,
+            )
     flags = []
     if t > deadline + 1e-12:
         flags.append("deadline_exceeded")
     if count > 1 and not idem:
         flags.append("non_idempotent_retry")
-    return report(
+    result = report(
         not flags,
         {
             "attempts": count,
@@ -92,6 +121,11 @@ def analyze(data, base_dir):
         },
         {"timeline": timeline, "flags": flags},
     )
+    if floors is not None:
+        fits = sum(row["within_deadline"] for row in timeline)
+        result["summary"]["attempts_within_deadline"] = fits
+        result["summary"]["first_overrun"] = fits + 1 if fits < count else None
+    return result
 
 
 def main(argv=None):
@@ -105,12 +139,13 @@ def main(argv=None):
             ns.input.read_text(encoding="utf-8"),
             object_pairs_hook=_object,
             parse_constant=_constant,
+            parse_float=_finite_float,
         )
         if not isinstance(data, dict):
             raise ValueError("input must be JSON object")
         result = analyze(data, ns.input.parent)
         rendered = json.dumps(result, ensure_ascii=True, allow_nan=False, indent=2)
-    except (ValueError, KeyError, TypeError, OverflowError, OSError) as exc:
+    except (ValueError, KeyError, TypeError, ArithmeticError, OSError, RecursionError) as exc:
         print(f"input error: {exc}", file=sys.stderr)
         return 2
     if ns.json:

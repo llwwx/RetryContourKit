@@ -2,7 +2,7 @@
 
 <img src="assets/banner.svg" alt="RetryContourKit · Bound retry latency before a request leaves your service." width="100%">
 
-**Bound retry latency before a request leaves your service.**
+**Check whether a server-requested wait pushes retries past the deadline.**
 
 <img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
 
@@ -11,6 +11,35 @@
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
 </div>
+
+**One-minute check** · Python 3.11+ · Run from the checkout · Standard library only
+
+A 5-second server delay replaces a local 1.2-second wait. With three 2-second attempts, the worst-case finish moves from 9.6 to 13.4 seconds, beyond the 12-second deadline.
+
+```bash
+python retrycontourkit.py examples/retry-after.json --json
+```
+
+[Input](examples/retry-after.json) → [Full report](examples/retry-after.report.json) · `REVIEW` · exit `1`.
+
+Reported `summary`
+
+```json
+{
+  "attempts": 3,
+  "worst_case_seconds": 13.4,
+  "deadline_seconds": 12.0,
+  "flags": 1,
+  "attempts_within_deadline": 2,
+  "first_overrun": 3
+}
+```
+
+## Combining two wait policies
+
+Give `retry_after_seconds` exactly `attempts − 1` entries, one for each gap after the first attempt. A nonnegative number is the server floor in seconds. `null` means there is no extra wait. Compare the floor with `min(max_delay, local_delay) × (1 + jitter_fraction)` and use the larger value. Local backoff keeps advancing independently.
+
+The example reports `first_overrun: 3`. `attempts_within_deadline` counts only timing feasibility. The non-idempotent retry flag still applies separately. This is a worst-case simulation for the supplied delay sequence. It never sends requests or predicts future headers.
 
 ## Why RetryContourKit?
 

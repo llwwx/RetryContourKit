@@ -2,7 +2,7 @@
 
 <img src="assets/banner.zh-CN.svg" alt="RetryContourKit · 最坏重试时间、超时预算与非幂等重试风险" width="100%">
 
-**最坏重试时间、超时预算与非幂等重试风险**
+**试算服务端要求的等待时间会让第几次重试超出期限。**
 
 <img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
 
@@ -11,6 +11,35 @@
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
 </div>
+
+**一分钟试跑** · Python 3.11+ · 在仓库根目录运行 · 只需标准库
+
+服务端要求等待 5 秒，超过本地 1.2 秒的退避上界。三次请求各耗时 2 秒，最迟完成时间由 9.6 秒延至 13.4 秒，超过 12 秒期限。
+
+```bash
+python retrycontourkit.py examples/retry-after.json --json
+```
+
+[输入](examples/retry-after.json) → [完整报告](examples/retry-after.report.json)，`REVIEW`，退出码 `1`。
+
+报告中的 `summary`
+
+```json
+{
+  "attempts": 3,
+  "worst_case_seconds": 13.4,
+  "deadline_seconds": 12.0,
+  "flags": 1,
+  "attempts_within_deadline": 2,
+  "first_overrun": 3
+}
+```
+
+## 如何合并两种等待策略
+
+`retry_after_seconds` 必须恰好有 `attempts − 1` 项，按顺序对应相邻尝试间的等待。非负数表示服务端要求的最短秒数，`null` 表示没有附加要求。实际计算取服务端下限与 `min(max_delay, local_delay) × (1 + jitter_fraction)` 的较大值。本地退避独立递增。
+
+示例中 `first_overrun` 为 3。`attempts_within_deadline` 仅统计时间上可行的尝试，非幂等重试仍单独标记。工具按给定等待序列进行最坏情况试算，不发起请求，也不预测响应头。
 
 ## 为什么用 RetryContourKit
 
